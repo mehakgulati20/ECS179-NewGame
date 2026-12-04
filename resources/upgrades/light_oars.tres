@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_definition.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"light_oars"
+display_name = "Light Oars"
+description = "+25 movement speed."
+stat = &"move_speed"
+amount = 25.0
+base_cost = 3
+cost_growth = 1.6
+max_level = 4

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_definition.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"wide_wick"
+display_name = "Wider Wick"
+description = "Lantern reaches +35 px further at full light. You see and burn more, but shades notice you sooner."
+stat = &"max_radius"
+amount = 35.0
+base_cost = 4
+cost_growth = 1.6
+max_level = 4

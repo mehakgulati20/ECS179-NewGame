@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LightTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/light_tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+display_name = "Baseline v1 (drain economy)"
+passive_drain = 0.6
+harbor_restore = 40.0
+burn_dps = 1.2
+pulse_cost = 10.0
+ember_value = 14.0
+wave_speed_growth = 0.06
+wave_hp_growth = 0.8

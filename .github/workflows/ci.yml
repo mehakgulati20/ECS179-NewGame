@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  godot-tests:
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: 4.7.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -sSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+          chmod +x godot
+
+      - name: Import project (builds class cache)
+        run: ./godot --headless --path . --import
+
+      - name: Unit tests
+        run: ./godot --headless --path . --script res://tests/run_tests.gd
+
+      - name: Smoke test (real scenes, fail on any script error)
+        run: |
+          ./godot --headless --path . --fixed-fps 60 res://tests/smoke/smoke_test.tscn 2>&1 | tee smoke.log
+          grep -q "SMOKE TEST PASSED" smoke.log
+          ! grep -q "SCRIPT ERROR" smoke.log
+
+      - name: Balance simulation (report only)
+        run: ./godot --headless --path . --script res://tools/balance_sim.gd -- --runs=100 >> "$GITHUB_STEP_SUMMARY"

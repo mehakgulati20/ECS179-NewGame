@@ -1,0 +1,15 @@
+# Godot 4 generated files
+.godot/
+*.translation
+export_presets.cfg
+/android/
+
+# OS / editor noise
+.DS_Store
+.vscode/
+*.tmp
+
+# Local playtest telemetry copied into the repo for analysis stays out of git
+# until it has been anonymised (see docs/PLAYTEST_PROTOCOL.md).
+playtest_raw/
+__pycache__/
