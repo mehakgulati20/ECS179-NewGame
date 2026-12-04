@@ -90,7 +90,7 @@ func _physics_process(delta: float) -> void:
 	for _i in director.tick(delta, _context):
 		_spawn_shade()
 	_hud.set_wave(wave, maxf(WAVE_SECONDS - wave_time, 0.0))
-	_hud.set_pulse_ready(_player.pulse_cooldown_left() <= 0.0 and reserve.can_spend(tuning.pulse_cost))
+	_hud.set_pulse_status(PulseStatus.evaluate(_player.pulse_cooldown_left(), reserve, tuning.pulse_cost), tuning.pulse_cost)
 	if wave_time >= WAVE_SECONDS:
 		_end_wave()
 
@@ -194,8 +194,10 @@ func _on_pulse_fired(origin: Vector2, radius: float, hits: int) -> void:
 	_effects.add_child(ring)
 
 
-func _on_pulse_denied(_reason: StringName) -> void:
+func _on_pulse_denied(reason: StringName) -> void:
 	stats["denied"] += 1
+	if reason == &"low_light":
+		_hud.show_message(PulseStatus.label_for(PulseStatus.State.TOO_DIM, tuning.pulse_cost), 1.2)
 
 
 func _on_light_depleted() -> void:

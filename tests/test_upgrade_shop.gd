@@ -64,6 +64,31 @@ func test_every_shipped_upgrade_targets_a_real_stat() -> void:
 			assert_true(upgrade.base_cost > 0, path)
 
 
+func test_steady_flame_lowers_contact_drain_to_its_cap() -> void:
+	var upgrade := load("res://resources/upgrades/steady_flame.tres") as UpgradeDefinition
+	var shared := load("res://resources/tuning/baseline.tres") as LightTuning
+	var shared_before := shared.contact_drain
+	var tuning := shared.duplicate() as LightTuning
+	var shop := UpgradeShop.new()
+	assert_eq(shop.next_cost(upgrade), 4)
+	var purse := shop.buy(upgrade, tuning, 4)
+	assert_eq(purse, 0)
+	assert_almost(tuning.contact_drain, shared_before - 3.0)
+	shop.buy(upgrade, tuning, 100)
+	shop.buy(upgrade, tuning, 100)
+	assert_true(shop.is_maxed(upgrade))
+	assert_eq(shop.buy(upgrade, tuning, 100), -1)
+	assert_almost(tuning.contact_drain, shared_before - 9.0)
+	assert_true(tuning.contact_drain > 0.0)
+	assert_almost(shared.contact_drain, shared_before)
+
+
+func test_steady_flame_is_offered_in_harbor() -> void:
+	var settings := load("res://scripts/autoload/run_settings.gd") as GDScript
+	var paths: Array = settings.get_script_constant_map()["UPGRADE_PATHS"]
+	assert_true(paths.has("res://resources/upgrades/steady_flame.tres"))
+
+
 func test_cheapest_policy_spends_down() -> void:
 	var shop := UpgradeShop.new()
 	var tuning := LightTuning.new()
