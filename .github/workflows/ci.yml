@@ -29,6 +29,7 @@ jobs:
 
       - name: Smoke test (real scenes, fail on any script error)
         run: |
+          set -o pipefail
           ./godot --headless --path . --fixed-fps 60 res://tests/smoke/smoke_test.tscn 2>&1 | tee smoke.log
           grep -q "SMOKE TEST PASSED" smoke.log
           ! grep -q "SCRIPT ERROR" smoke.log

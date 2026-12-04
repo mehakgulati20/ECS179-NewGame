@@ -100,9 +100,15 @@ func set_wave(wave: int, seconds_left: float) -> void:
 	_wave_label.text = "Wave %d   %02d s to dawn" % [wave, ceili(seconds_left)]
 
 
-func set_pulse_ready(ready: bool) -> void:
-	_pulse_label.text = "Pulse ready" if ready else "Pulse charging / too dim"
-	_pulse_label.modulate = Color(1, 0.9, 0.6) if ready else Color(0.6, 0.6, 0.7)
+func set_pulse_status(state: PulseStatus.State, cost: float) -> void:
+	_pulse_label.text = PulseStatus.label_for(state, cost)
+	match state:
+		PulseStatus.State.READY:
+			_pulse_label.modulate = Color(1, 0.9, 0.6)
+		PulseStatus.State.TOO_DIM:
+			_pulse_label.modulate = LOW_COLOR
+		_:
+			_pulse_label.modulate = Color(0.6, 0.6, 0.7)
 
 
 func show_message(text: String, seconds: float) -> void:

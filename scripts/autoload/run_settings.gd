@@ -13,6 +13,7 @@ const UPGRADE_PATHS: Array[String] = [
 	"res://resources/upgrades/focused_pulse.tres",
 	"res://resources/upgrades/light_oars.tres",
 	"res://resources/upgrades/hot_flame.tres",
+	"res://resources/upgrades/steady_flame.tres",
 ]
 
 var tuning_key := "baseline"

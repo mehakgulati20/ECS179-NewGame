@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_definition.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"steady_flame"
+display_name = "Steady Flame"
+description = "Shade contact drains 3 less light."
+stat = &"contact_drain"
+amount = -3.0
+base_cost = 4
+cost_growth = 1.6
+max_level = 3
