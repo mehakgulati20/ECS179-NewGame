@@ -37,3 +37,7 @@ CI runs the tests on every push and PR.
 - `resources`: tuning variants and upgrades as `.tres`
 
 Notes: [design](docs/DESIGN.md) · [balance iterations](docs/evidence/balance_iterations.md) · [debug log](docs/DEBUG_LOG.md) · [style](docs/STYLE_GUIDE.md)
+
+## AI usage
+
+I used Claude to help me when I got stuck, understand where I went wrong and assist with debugging and testing. I also used it to improve the clarity and wording of my project documentation.
